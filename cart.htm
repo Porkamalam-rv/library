@@ -1,0 +1,37 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Cart</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>🛒 My Cart Books</h1>
+
+  <!-- Back Button -->
+  <button class="backBtn" onclick="goBack()">⬅ Back</button>
+
+  <!-- Logout Button -->
+  <button class="logoutBtn" onclick="logout()">🚪 Logout</button>
+
+  <div class="card">
+    <h2>Books Added in Cart</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Edition</th>
+        </tr>
+      </thead>
+
+      <tbody id="cartTable"></tbody>
+    </table>
+  </div>
+
+  <script src="cart.js"></script>
+</body>
+</html>

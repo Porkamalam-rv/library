@@ -1,0 +1,106 @@
+﻿<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" >
+<head>
+    <title>Untitled Page</title>
+</head>
+<body>
+
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Library Admin Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <h1>📚 Library Admin Dashboard</h1>
+
+  <!-- ✅ Logout Button -->
+  <button class="logoutBtn" onclick="logout()">🚪 Logout</button>
+
+  <!-- ✅ Visitor Counter -->
+  <div class="card">
+    <h2>Total Visitors:</h2>
+    <p id="visitorCount">0</p>
+  </div>
+
+  <!-- ✅ Add / Update Book Form -->
+  <div class="card" align="left">
+    <h2>➕ Add / Update Book Details</h2>
+
+    <form id="bookForm">
+      <label><b>Book Serial Number:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></label>
+      <input type="text" id="serialNo" placeholder="Book Serial Number" required>
+      <br><br>
+      <label><b>Book Number:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></label>
+      <input type="number" id="bookNo" placeholder="Book Number" required>
+      <br><br>
+      <label><b>Name of the Book:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></label>
+      <input type="text" id="bookName" placeholder="Book Name" required>
+      <br><br>
+      <label><b>Book Author Name:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></label>
+      <input type="text" id="authorName" placeholder="Author Name" required>
+      <br><br>
+      <label><b>Book Edition:&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</b></label>
+      <input type="text" id="edition" placeholder="Book Edition" required>
+      <br><br>
+      <label><b>Book Year of Publishing:&nbsp;&nbsp;</b></label>
+      <input type="number" id="year" placeholder="Year of Publishing" required>
+      
+      <button type="submit">Save Book</button>
+
+    </form>
+  </div>
+
+  <!-- ✅ Books Table -->
+  <div class="card">
+    <h2>📖 Book List (Admin Control)</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Serial No</th>
+          <th>Book No</th>
+          <th>Book Name</th>
+          <th>Author</th>
+          <th>Edition</th>
+          <th>Year</th>
+          <th>Edit</th>
+          <th>Delete</th>
+        </tr>
+      </thead>
+
+      <tbody id="bookTable"></tbody>
+    </table>
+  </div>
+
+  <!-- ✅ Issued Users Table -->
+  <div class="card">
+    <h2>🧑 Issued Book Users Details</h2>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Reg No</th>
+          <th>Student Name</th>
+          <th>Date of Issue</th>
+          <th>Book Name</th>
+          <th>Book No</th>
+          <th>Author</th>
+          <th>Edition</th>
+          <th>Return</th>
+        </tr>
+      </thead>
+
+      <tbody id="issueTable"></tbody>
+    </table>
+  </div>
+
+  <script src="script.js"></script>
+
+</body>
+</html>

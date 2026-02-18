@@ -1,0 +1,142 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+  <title>Library Books</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 0;
+      background: #f2f2f2;
+    }
+
+    .navbar {
+      background: black;
+      padding: 15px;
+      color: white;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      background: green;
+      padding: 8px 15px;
+      color: white;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .book-container {
+      width: 80%;
+      margin: 30px auto;
+    }
+
+    .book-card {
+      background: white;
+      padding: 15px;
+      margin: 20px 0;
+      display: flex;
+      gap: 20px;
+      border-radius: 12px;
+      box-shadow: 0px 0px 8px gray;
+    }
+
+    img {
+      width: 130px;
+      height: 160px;
+      border-radius: 10px;
+    }
+
+    button {
+      padding: 10px;
+      background: black;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      border-radius: 6px;
+    }
+
+    button:hover {
+      background: green;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="navbar">
+    <h2>📚 Library Books</h2>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+
+  <div class="book-container" id="bookList"></div>
+
+  <script>
+    let books = [
+      {
+        sno: 1,
+        bookNo: "B101",
+        name: "C Programming",
+        author: "Dennis Ritchie",
+        year: 2005,
+        edition: "2nd",
+        image: "images/book1.jpg"
+      },
+      {
+        sno: 2,
+        bookNo: "B102",
+        name: "DBMS",
+        author: "Korth",
+        year: 2010,
+        edition: "6th",
+        image: "images/book2.jpg"
+      },
+      {
+        sno: 3,
+        bookNo: "B103",
+        name: "Data Structures",
+        author: "Mark Weiss",
+        year: 2015,
+        edition: "3rd",
+        image: "images/book3.jpg"
+      }
+    ];
+
+    let bookList = document.getElementById("bookList");
+
+    books.forEach((b) => {
+      let div = document.createElement("div");
+      div.className = "book-card";
+
+      div.innerHTML = `
+        <img src="${b.image}">
+        <div>
+          <h3>${b.name}</h3>
+          <p><b>S.No:</b> ${b.sno}</p>
+          <p><b>Book No:</b> ${b.bookNo}</p>
+          <p><b>Author:</b> ${b.author}</p>
+          <p><b>Year:</b> ${b.year}</p>
+          <p><b>Edition:</b> ${b.edition}</p>
+
+          <button onclick='addToCart(${JSON.stringify(b)})'>
+            Add to Cart
+          </button>
+        </div>
+      `;
+
+      bookList.appendChild(div);
+    });
+
+    function addToCart(book) {
+      let cart = JSON.parse(localStorage.getItem("cart")) || [];
+      cart.push(book);
+      localStorage.setItem("cart", JSON.stringify(cart));
+
+      alert("✅ Book Added to Cart!");
+    }
+  </script>
+
+</body>
+</html>
